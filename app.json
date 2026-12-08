@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "YT Prem",
+    "slug": "yt-prem",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "ios": { "supportsTablet": true },
+    "android": { "package": "com.ytprem.app" }
+  }
+}
