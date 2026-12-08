@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- YT Prem mark: a play triangle joined to a stem, reading as "P" + play. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff5a74"/>
+      <stop offset="1" stop-color="#e5163d"/>
+    </linearGradient>
+  </defs>
+  <rect id="tile" width="1024" height="1024" rx="232" fill="url(#bg)"/>
+  <g id="mark" fill="#ffffff" stroke="#ffffff" stroke-linejoin="round">
+    <rect x="318" y="256" width="104" height="510" rx="52" stroke="none"/>
+    <path d="M370 286 L370 602 L676 444 Z" stroke-width="60"/>
+  </g>
+</svg>

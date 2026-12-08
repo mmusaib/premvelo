@@ -1,36 +1,26 @@
 import { StyleSheet, Text, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { Image } from "expo-image";
 import { colors } from "../theme";
-export function Brand() {
+
+const MARK = require("../../assets/brand-mark.png");
+
+/** App logo: the "P + play" mark (assets/brand/logo.svg) and the name. */
+export function Brand({ size = "md" }: { size?: "sm" | "md" }) {
+  const small = size === "sm";
+  const mark = small ? 26 : 32;
   return (
-    <View style={s.row} accessibilityLabel="YT Prem">
-      <View style={s.logo}>
-        <Ionicons name="play" size={22} color="white" />
-      </View>
-      <Text style={s.name}>YT Prem</Text>
+    <View style={s.row} accessible accessibilityRole="header" accessibilityLabel="YT Prem">
+      <Image source={MARK} style={{ width: mark, height: mark }} contentFit="contain" />
+      <Text style={[s.name, small && s.nameSm]}>
+        YT <Text style={s.prem}>Prem</Text>
+      </Text>
     </View>
   );
 }
+
 const s = StyleSheet.create({
-  row: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 10,
-    paddingVertical: 18,
-  },
-  logo: {
-    width: 40,
-    height: 32,
-    borderRadius: 10,
-    backgroundColor: colors.accent,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  name: {
-    color: colors.text,
-    fontSize: 23,
-    fontWeight: "800",
-    letterSpacing: -0.6,
-  },
+  row: { flexDirection: "row", alignItems: "center", gap: 8 },
+  name: { color: colors.text, fontSize: 20, fontWeight: "800", letterSpacing: -0.5 },
+  nameSm: { fontSize: 18 },
+  prem: { color: colors.accent },
 });
