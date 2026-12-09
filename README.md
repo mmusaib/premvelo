@@ -5,8 +5,8 @@
 <h1 align="center">PremVelo</h1>
 
 <p align="center">
-  A lightweight video app for Android and iOS, built with Expo.<br>
-  No account, no API key, and everything you save stays on your device.
+  Watch YouTube videos in a lightweight app for Android and iOS, built with Expo.<br>
+  No ads in your feeds, sponsor segments skipped, no account, and everything you save stays on your device.
 </p>
 
 <p align="center">
@@ -16,6 +16,7 @@
 
 ## Features
 
+- **Watch YouTube videos** with no ads or promoted items in your feeds and search results, and in-video sponsor segments skipped automatically.
 - **Home feed** built from what you watch and subscribe to, plus topic chips (Music, Gaming, News and more). Opens instantly with the last feed while fresh videos load.
 - **Shorts**: a full-screen vertical feed that skips Shorts you've already seen.
 - **Search** with suggestions, recent searches and filters (type, upload date, duration, sort). Paste a link to play it directly.
@@ -49,7 +50,7 @@ npx expo run:android
 ## How it works
 
 - Video data (search, feeds, channels, comments) comes from [youtubei.js](https://github.com/LuanRT/YouTube.js), which uses YouTube's internal web API. No API key or quota is needed.
-- Playback uses YouTube's official embedded player inside a WebView, with the app drawing its own controls on top.
+- Playback uses YouTube's official embedded player inside a WebView, with the app drawing its own controls on top. Because it's YouTube's player, some videos may still play YouTube's own video ads; the app keeps the "Skip ad" button working when they do.
 - Sponsor segments come from [SponsorBlock](https://sponsor.ajay.app). Only a short hash prefix of the video ID is sent.
 - History, subscriptions, playlists and settings are stored in a local SQLite database.
 
