@@ -6,7 +6,7 @@ import { WebView } from "react-native-webview";
 // unavailable", errors 152/153). For WebViews it asks apps to load the player
 // page from an https base URL naming the app, which becomes the iframe's
 // referrer and origin. Keep this in sync with app.json's package.
-export const APP_ORIGIN = "https://com.ytprem.app";
+export const APP_ORIGIN = "https://app.premvelo";
 
 // Preferred: host the page on YouTube's own origin. The player iframe is then
 // same-origin with the page, so the page can hide YouTube's built-in controls
@@ -117,10 +117,10 @@ function html(id: string, start: number, loop: boolean, origin: string, quality:
       var frame = document.querySelector('iframe');
       var d = frame && frame.contentDocument;
       if (d && d.head) {
-        var st = d.getElementById('yt-prem-hide');
+        var st = d.getElementById('premvelo-hide');
         if (!st) {
           st = d.createElement('style');
-          st.id = 'yt-prem-hide';
+          st.id = 'premvelo-hide';
           st.textContent = ${JSON.stringify(HIDE_CHROME_CSS)};
           d.head.appendChild(st);
         }

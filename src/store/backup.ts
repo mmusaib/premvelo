@@ -16,7 +16,7 @@ const TABLES = [
   "playlist_items",
   "hidden",
 ] as const;
-const FORMAT = "yt-prem-backup";
+const FORMAT = "premvelo-backup";
 
 type Backup = { format: typeof FORMAT; version: 1; exportedAt: number; tables: Record<string, Record<string, unknown>[]> };
 
@@ -26,18 +26,16 @@ export async function exportBackup(): Promise<void> {
   const d = await db();
   const tables: Backup["tables"] = {};
   for (const t of TABLES) tables[t] = await d.getAllAsync<Record<string, unknown>>(`SELECT * FROM ${t}`);
-  // Internal bookkeeping isn't user data.
-  tables.prefs = tables.prefs.filter((r) => r.key !== "migrated_async_storage");
   const backup: Backup = { format: FORMAT, version: 1, exportedAt: Date.now(), tables };
   const date = new Date().toISOString().slice(0, 10);
-  const file = new File(Paths.cache, `yt-prem-backup-${date}.json`);
+  const file = new File(Paths.cache, `premvelo-backup-${date}.json`);
   if (file.exists) file.delete();
   file.create();
   await file.write(JSON.stringify(backup));
   if (!(await Sharing.isAvailableAsync())) throw new Error("Sharing isn't available on this device.");
   await Sharing.shareAsync(file.uri, {
     mimeType: "application/json",
-    dialogTitle: "Save YT Prem backup",
+    dialogTitle: "Save PremVelo backup",
     UTI: "public.json",
   });
 }
@@ -61,10 +59,10 @@ export async function importBackup(): Promise<RestoreResult> {
   try {
     backup = JSON.parse(text);
   } catch {
-    throw new Error("That file isn't a YT Prem backup.");
+    throw new Error("That file isn't a PremVelo backup.");
   }
   if (backup?.format !== FORMAT || typeof backup.tables !== "object")
-    throw new Error("That file isn't a YT Prem backup.");
+    throw new Error("That file isn't a PremVelo backup.");
 
   await flushWrites();
   const d = await db();

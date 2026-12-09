@@ -1,15 +1,16 @@
 {
   "expo": {
-    "name": "YT Prem",
-    "slug": "yt-prem",
+    "name": "PremVelo",
+    "slug": "premvelo",
     "version": "1.0.0",
     "orientation": "default",
     "userInterfaceStyle": "dark",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "app.premvelo"
     },
     "android": {
-      "package": "com.ytprem.app",
+      "package": "app.premvelo",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundImage": "./assets/adaptive-background.png",
