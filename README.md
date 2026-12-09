@@ -14,6 +14,18 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/demo.gif" width="270" alt="PremVelo demo: home feed, watching a video, mini player, Shorts and search">
+</p>
+
+## Screenshots
+
+| Home | Watch | Shorts |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/home.jpg" width="240" alt="Home feed"> | <img src="docs/screenshots/watch.jpg" width="240" alt="Watch page"> | <img src="docs/screenshots/shorts.jpg" width="240" alt="Shorts"> |
+| **Mini player** | **Search** | **You** |
+| <img src="docs/screenshots/mini-player.jpg" width="240" alt="Mini player while browsing"> | <img src="docs/screenshots/search.jpg" width="240" alt="Search results with filters"> | <img src="docs/screenshots/playlists.jpg" width="240" alt="History and playlists"> |
+
 ## Features
 
 - **Watch YouTube videos** with no ads or promoted items in your feeds and search results, and in-video sponsor segments skipped automatically.
