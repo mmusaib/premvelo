@@ -1,6 +1,13 @@
 {
-  "name": "yt-prem",
+  "name": "premvelo",
   "version": "1.0.0",
+  "description": "A lightweight video app for Android and iOS built with Expo: search, feeds, Shorts, playlists and SponsorBlock, with all data kept on the device.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mmusaib/premvelo.git"
+  },
+  "homepage": "https://github.com/mmusaib/premvelo",
   "private": true,
   "main": "index.ts",
   "scripts": {
@@ -12,7 +19,6 @@
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
-    "@react-native-async-storage/async-storage": "2.2.0",
     "@shopify/flash-list": "~2.3.2",
     "expo": "~58.0.26",
     "expo-build-properties": "~58.0.12",
@@ -34,5 +40,8 @@
   "devDependencies": {
     "@types/react": "~19.2.0",
     "typescript": "~5.9.2"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }
