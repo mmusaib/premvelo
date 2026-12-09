@@ -104,12 +104,20 @@ function html(id: string, start: number, loop: boolean, origin: string, quality:
   // After load(), report "unstarted" until the player has actually switched
   // videos, so the old video's "playing" state isn't credited to the new one.
   var switching = false;
-  // If sound-on autoplay is blocked, retry muted (always allowed).
+  // If sound-on autoplay is blocked, retry muted (always allowed). A video
+  // that is still loading (buffering) isn't blocked, so keep waiting for it
+  // instead of muting it.
   function scheduleMutedFallback() {
     clearTimeout(fallbackTimer);
-    fallbackTimer = setTimeout(function () {
-      if (!started && want && player && player.mute) { player.mute(); player.playVideo(); }
-    }, 1200);
+    var waited = 0;
+    function check() {
+      if (started || !want || !player || !player.getPlayerState) return;
+      var st = player.getPlayerState();
+      if (st === 1) return;
+      if (st === 3 && waited < 8000) { waited += 500; fallbackTimer = setTimeout(check, 500); return; }
+      player.mute(); player.playVideo();
+    }
+    fallbackTimer = setTimeout(check, 1500);
   }
   var hideChrome = ${sameOrigin ? "true" : "false"}, chromeReported = false;
   // Injects (or removes) the style that hides YouTube's own controls inside

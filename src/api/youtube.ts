@@ -112,6 +112,9 @@ async function oEmbed(id: string): Promise<VideoDetails> {
   return { id, title: m.title ?? "", channel: m.author_name, chapters: [], related: [] };
 }
 
+/** YouTube sends "N/A" for some missing values; treat it as missing. */
+const known = (s?: string) => (s && s !== "N/A" ? s : undefined);
+
 export async function videoDetails(id: string): Promise<VideoDetails> {
   let info: any;
   try {
@@ -139,14 +142,14 @@ export async function videoDetails(id: string): Promise<VideoDetails> {
       (typeof b.view_count === "number"
         ? `${formatCount(b.view_count)} views`
         : undefined),
-    published: text(p?.relative_date),
-    date: text(p?.published),
+    published: known(text(p?.relative_date)),
+    date: known(text(p?.published)),
     likes: typeof b.like_count === "number" ? b.like_count : undefined,
     live: Boolean(b.is_live),
-    channel: owner?.author?.name ?? b.author,
+    channel: known(owner?.author?.name) ?? known(b.author),
     channelId: owner?.author?.id ?? b.channel_id,
     channelAvatar: bestImage(owner?.author?.thumbnails),
-    subscribers: text(owner?.subscriber_count),
+    subscribers: known(text(owner?.subscriber_count)),
     description,
     chapters: structuredChapters(info) ?? parseDescriptionChapters(description),
     related: related.entries,
