@@ -129,6 +129,7 @@ export function WatchPlayer({
     rate: 1,
     loaded: 0,
     videoId: video.id,
+    ad: false,
   });
   const [started, setStarted] = useState(false);
   const [error, setError] = useState("");
@@ -301,7 +302,9 @@ export function WatchPlayer({
   };
 
   const displayTime = scrub ?? tick.time;
-  const overlay = !compact && (visible || !started || ended || settings);
+  // During a YouTube ad, step aside so its own controls ("Skip ad") work.
+  const ad = tick.ad;
+  const overlay = !compact && !ad && (visible || !started || ended || settings);
   const chapterIndex = chapters?.length ? chapterAt(chapters, displayTime) : -1;
   const chapterTitle = chapterIndex >= 0 ? chapters![chapterIndex].title : undefined;
   const chapterStarts = useRef<{ list?: Chapter[]; starts?: number[] }>({});
@@ -321,7 +324,7 @@ export function WatchPlayer({
           ref={player}
           id={video.id}
           start={video.start}
-          interactive={manual && !started && !compact}
+          interactive={((manual && !started) || ad) && !compact}
           tickMs={compact ? 1000 : overlay ? 250 : 500}
           onReady={({ rates: r }) => setRates(r)}
           onTick={(t) => {
@@ -330,6 +333,7 @@ export function WatchPlayer({
               setStarted(true);
               upNextCancelled.current = false;
             }
+            if (t.ad) return; // the ad's own timeline; don't save it or skip on it
             if (t.duration > 0 && (t.state === 1 || t.state === 2)) onProgress?.(t.time, t.duration);
             // SponsorBlock: jump over each segment once.
             const segs = segmentsRef.current;
@@ -397,7 +401,12 @@ export function WatchPlayer({
           </View>
         ) : null
       ) : (
-        <Pressable style={StyleSheet.absoluteFill} onPress={onSurfacePress} accessibilityLabel="Player">
+        <Pressable
+          style={StyleSheet.absoluteFill}
+          onPress={onSurfacePress}
+          accessibilityLabel="Player"
+          pointerEvents={ad ? "none" : "auto"}
+        >
           {overlay && (
             <View style={[StyleSheet.absoluteFill, s.scrim]} pointerEvents="box-none">
               <View style={s.topRow} pointerEvents="box-none">

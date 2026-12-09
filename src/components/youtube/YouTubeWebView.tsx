@@ -18,9 +18,11 @@ const ORIGINS = ["https://www.youtube.com", APP_ORIGIN] as const;
 /** Pixels of YouTube's frame hidden above and below the visible area (fallback only). */
 const CROP = 60;
 
-// Hides everything YouTube draws over the video except captions.
+// Hides everything YouTube draws over the video except captions and ad
+// controls (so "Skip ad" stays visible and tappable).
 const HIDE_CHROME_CSS =
   ".html5-video-player > :not(.html5-video-container):not(.ytp-caption-window-container)" +
+  ":not(.video-ads):not(.ytp-ad-module)" +
   "{display:none!important}" +
   ".ytp-caption-window-container{display:block!important}" +
   "body{background:#000!important}";
@@ -37,6 +39,8 @@ export type PlayerTick = {
   loaded: number;
   /** Video the snapshot belongs to (changes after `load`). */
   videoId: string;
+  /** A YouTube ad is playing (same-origin mode only). */
+  ad: boolean;
 };
 
 export type CaptionTrack = { code: string; name: string };
@@ -217,6 +221,13 @@ function html(id: string, start: number, loop: boolean, origin: string, quality:
       if (first && qualityPref !== 'auto') applyQuality();
     }
   }
+  function adShowing() {
+    try {
+      var frame = document.querySelector('iframe');
+      var mp = frame && frame.contentDocument && frame.contentDocument.getElementById('movie_player');
+      return !!(mp && mp.classList && (mp.classList.contains('ad-showing') || mp.classList.contains('ad-interrupting')));
+    } catch (e) { return false; }
+  }
   function tick(force) {
     reportQuality(false);
     if (!player || !player.getPlayerState) return;
@@ -228,7 +239,8 @@ function html(id: string, start: number, loop: boolean, origin: string, quality:
       muted: player.isMuted(),
       rate: player.getPlaybackRate(),
       loaded: Math.round((player.getVideoLoadedFraction() || 0) * 100) / 100,
-      id: current
+      id: current,
+      ad: adShowing()
     };
     var key = JSON.stringify(m);
     if (force || key !== last) { last = key; post(m); }
@@ -393,6 +405,7 @@ export function YouTubeWebView({
                 rate: m.rate || 1,
                 loaded: m.loaded || 0,
                 videoId: String(m.id ?? id),
+                ad: !!m.ad,
               });
             else if (m.t === "ready") onReady?.({ rates: Array.isArray(m.rates) ? m.rates : [] });
             else if (m.t === "quality")
