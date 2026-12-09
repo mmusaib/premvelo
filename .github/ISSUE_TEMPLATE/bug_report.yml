@@ -1,0 +1,35 @@
+name: Bug report
+description: Something isn't working
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Tap …
+  - type: input
+    id: device
+    attributes:
+      label: Device and OS
+      placeholder: Pixel 6, Android 15
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: How are you running the app?
+      options:
+        - Expo Go
+        - Development build
+        - Release APK
+  - type: input
+    id: video
+    attributes:
+      label: Video link (if the problem is with a specific video)
