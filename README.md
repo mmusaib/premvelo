@@ -46,6 +46,12 @@
 
 Get the latest Android APK from the [Releases page](https://github.com/mmusaib/premvelo/releases/latest). Open it on your phone and allow installing from this source when Android asks.
 
+To get updates automatically, add the app to [Obtainium](https://github.com/ImranR98/Obtainium). It checks this repository's releases and offers each new version as an update:
+
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/mmusaib/premvelo"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="54" alt="Get it on Obtainium"></a>
+
+Or, in Obtainium, tap **Add app** and paste `https://github.com/mmusaib/premvelo`.
+
 ## Getting started
 
 You need Node.js 24 or newer and the [Expo Go](https://expo.dev/go) app on your phone.
