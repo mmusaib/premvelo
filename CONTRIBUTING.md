@@ -13,6 +13,14 @@ npm start
 
 Scan the QR code with Expo Go, or press `a` to open an Android emulator.
 
+## Building an APK
+
+Builds use [EAS Build](https://docs.expo.dev/build/introduction/). `app.json` contains the maintainer's EAS project ID, so in a fork run `eas init` first to link the app to your own Expo account, then:
+
+```sh
+eas build -p android --profile preview
+```
+
 ## Before opening a pull request
 
 ```sh

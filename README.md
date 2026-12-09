@@ -42,6 +42,10 @@
 - **Backup and restore** of all your data to a single file.
 - **Data saver** for slow networks and older phones.
 
+## Download
+
+Get the latest Android APK from the [Releases page](https://github.com/mmusaib/premvelo/releases/latest). Open it on your phone and allow installing from this source when Android asks.
+
 ## Getting started
 
 You need Node.js 24 or newer and the [Expo Go](https://expo.dev/go) app on your phone.

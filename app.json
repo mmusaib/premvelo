@@ -51,6 +51,11 @@
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#0f0f0f"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "d7fc1c55-8621-4ba0-a6f5-9b1f78a1eb83"
+      }
     }
   }
 }
